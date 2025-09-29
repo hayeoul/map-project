@@ -1,52 +1,66 @@
-import React, { useState, useEffect } from 'react';
-import { Map, MapMarker, ZoomControl } from 'react-kakao-maps-sdk';
+import React, { useEffect } from 'react';
+import { Map, MapMarker, useMap, ZoomControl } from 'react-kakao-maps-sdk';
 
-const MapComponent = ({ places }) => {
-  // 클릭된 마커의 정보를 담을 상태
-  const [selectedPlace, setSelectedPlace] = useState(null);
-  // 지도의 중심을 동적으로 설정하기 위한 상태
-  const [mapCenter, setMapCenter] = useState({ lat: 37.5665, lng: 126.9780 });
+// selectedPlace, setSelectedPlace를 props로 받음
+const MapComponent = ({ places, selectedPlace, setSelectedPlace, onTagClick }) => {
 
-  useEffect(() => {
-    // 필터링된 장소 목록이 바뀌면
-    if (places && places.length > 0) {
-      // 목록의 첫번째 장소를 지도의 중심으로 설정하고 정보창은 닫는다.
-      setMapCenter({ lat: places[0].lat, lng: places[0].lng });
-      setSelectedPlace(null);
-    } else {
-      // 장소가 없으면 기본 중심(서울시청)으로 설정
-      setMapCenter({ lat: 37.5665, lng: 126.9780 });
-    }
-  }, [places]); // places 데이터가 변경될 때마다 이 효과가 실행됩니다.
+  // 선택된 장소가 변경되면 해당 위치로 지도를 이동시키는 컴포넌트
+  const PanToSelectedPlace = () => {
+    const map = useMap();
+    useEffect(() => {
+      if (selectedPlace) {
+        map.panTo(new window.kakao.maps.LatLng(selectedPlace.lat, selectedPlace.lng));
+      }
+    }, [selectedPlace, map]);
+    return null;
+  };
 
   return (
-    <>
-      <Map
-        center={mapCenter}
-        style={{ width: '100%', height: '100%' }}
-        level={8}
-      >
-        {places.map((place) => (
-          <MapMarker
-            key={place.id}
-            position={{ lat: place.lat, lng: place.lng }}
-            title={place.name}
-            onClick={() => setSelectedPlace(place)}
-          />
-        ))}
-        <ZoomControl position="RIGHT" />
-      </Map>
-      
-      {/* 선택된 장소가 있을 경우에만 정보창을 표시 */}
+    <Map
+      center={{ lat: 37.5665, lng: 126.9780 }}
+      style={{ width: '100%', height: '100%' }}
+      level={8}
+    >
+      {places.map((place) => (
+        <MapMarker
+          key={place.id}
+          position={{ lat: place.lat, lng: place.lng }}
+          title={place.name}
+          onClick={() => setSelectedPlace(place)}
+          // 선택된 마커는 다른 이미지로 표시 (옵션)
+          image={
+            selectedPlace && selectedPlace.id === place.id
+              ? {
+                  src: 'https://t1.daumcdn.net/localimg/localimages/07/mapapidoc/markerStar.png',
+                  size: { width: 24, height: 35 },
+                }
+              : undefined
+          }
+        />
+      ))}
+
       {selectedPlace && (
         <div className="info-window">
           <button className="close-btn" onClick={() => setSelectedPlace(null)}>X</button>
           <h3>{selectedPlace.name}</h3>
           <p>{selectedPlace.description}</p>
+          <div className="info-window-tags">
+            {selectedPlace.tags.map((tag) => (
+              <button 
+                key={tag} 
+                className="tag-item" 
+                onClick={() => onTagClick(tag)}>
+                #{tag}
+              </button>
+            ))}
+          </div>
         </div>
       )}
-    </>
+      <ZoomControl position="RIGHT" />
+      <PanToSelectedPlace />
+    </Map>
   );
 };
 
 export default MapComponent;
+

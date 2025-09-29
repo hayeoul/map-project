@@ -1,24 +1,35 @@
+// src/App.js
 import React, { useState } from 'react';
 import LandingPage from './components/LandingPage';
 import MapPage from './components/MapPage';
+import TestPage from './components/TestPage'; // TestPage를 새로 import
 import './style/App.css';
 
 function App() {
-  // 현재 보여줄 페이지를 상태로 관리 ('landing' 또는 'map')
   const [view, setView] = useState('landing');
+  // 테스트 결과를 저장할 state 추가
+  const [personalityType, setPersonalityType] = useState(null); 
 
-  // 'landing' 상태일 경우 LandingPage를 렌더링
+  // 테스트 완료 시 호출될 함수
+  const handleTestComplete = (result) => {
+    setPersonalityType(result); // 결과 저장
+    setView('map'); // 맵 페이지로 이동
+  };
+
   if (view === 'landing') {
-    // onNavigate 함수를 통해 'map'으로 상태 변경
-    return <LandingPage onNavigate={() => setView('map')} />;
+    // onNavigate 대신 onStartTest를 넘겨주고, setView를 'test'로 변경
+    return <LandingPage onStartTest={() => setView('test')} />;
+  }
+
+  if (view === 'test') {
+    // TestPage 렌더링, 완료 시 handleTestComplete 함수 실행
+    return <TestPage onTestComplete={handleTestComplete} />;
   }
   
-  // 'map' 상태일 경우 MapPage를 렌더링
   if (view === 'map') {
-    // onNavigate 함수를 통해 'landing'으로 상태 변경
-    return <MapPage onNavigate={() => setView('landing')} />;
+    // MapPage에 personalityType을 prop으로 전달
+    return <MapPage personalityType={personalityType} onNavigate={() => setView('landing')} />;
   }
 }
 
 export default App;
-

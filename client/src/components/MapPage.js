@@ -1,38 +1,97 @@
-import React, { useState } from 'react';
-import MapComponent from './MapComponent'; // MapComponent를 불러옵니다.
+import React, { useState, useEffect } from 'react';
+import MapComponent from './MapComponent';
 
-// 샘플 데이터 (원래 App.js에 있던 내용)
-const allPlaces = [
-  { id: 1, name: '교보문고 광화문점', description: '책과 함께 조용한 시간을 보낼 수 있는 곳', lat: 37.5710, lng: 126.9772, category: 'solo' },
-  { id: 2, name: '국립현대미술관 서울', description: '다양한 현대 미술 작품을 감상하며 영감을 얻어요', lat: 37.5791, lng: 126.9806, category: 'solo' },
-  { id: 3, name: '남산서울타워', description: '서울의 야경을 한눈에 담을 수 있는 로맨틱한 장소', lat: 37.5512, lng: 126.9882, category: 'couple' },
-  { id: 4, name: '선유도 공원', description: '아름다운 자연 속에서 여유로운 데이트를 즐겨보세요', lat: 37.5442, lng: 126.9039, category: 'couple' },
-  { id: 5, name: '서울대공원', description: '동물원과 식물원이 있어 아이들과 함께하기 좋아요', lat: 37.4264, lng: 127.0194, category: 'family' },
-  { id: 6, name: '롯데월드', description: '짜릿한 놀이기구와 다채로운 퍼레이드가 가득!', lat: 37.5111, lng: 127.0982, category: 'family' },
-];
+const MapPage = ({ personalityType, onNavigate }) => {
+  const [places, setPlaces] = useState([]);
+  const [allTags, setAllTags] = useState([]);
+  const [activeFilter, setActiveFilter] = useState(personalityType || '전체');
+  
+  const [isLoading, setIsLoading] = useState(true);
+  const [selectedPlace, setSelectedPlace] = useState(null);
 
-const MapPage = ({ onNavigate }) => {
-  const [filter, setFilter] = useState('all');
-  const filteredPlaces = filter === 'all' ? allPlaces : allPlaces.filter(p => p.category === filter);
+  useEffect(() => {
+    fetch('http://localhost:5000/api/tags')
+      .then(res => res.json())
+      .then(data => setAllTags(data))
+      .catch(error => console.error("Error fetching tags:", error));
+  }, []);
+
+  useEffect(() => {
+    setIsLoading(true);
+  setSelectedPlace(null);
+
+    let apiUrl = (activeFilter === '전체')
+      ? 'http://localhost:5000/api/places'
+      : `http://localhost:5000/api/places/recommended?type=${encodeURIComponent(activeFilter)}`;
+
+    fetch(apiUrl)
+      .then(res => res.json())
+      .then(data => setPlaces(data))
+      .catch(error => console.error("Error fetching places:", error))
+      .finally(() => setIsLoading(false));
+      
+  }, [activeFilter]);
+
+  const renderPlaceList = () => {
+    if (isLoading) {
+      return <div className="status-text">장소를 불러오는 중...</div>;
+    }
+    if (places.length === 0) {
+      return <div className="status-text">해당 태그의 장소가 없습니다.</div>;
+    }
+    return (
+      <ul className="place-list">
+        {places.map(place => (
+          <li 
+            key={place.id} 
+            className={`place-list-item ${selectedPlace && selectedPlace.id === place.id ? 'selected' : ''}`}
+            onClick={() => setSelectedPlace(place)}
+          >
+            <h4>{place.name}</h4>
+            <p>{place.description}</p>
+          </li>
+        ))}
+      </ul>
+    );
+  };
 
   return (
     <div className="map-page-container">
       <header className="header">
-        <h1>어디갈까? 맞춤 장소 추천</h1>
+        <h1>{`'${activeFilter}' 맞춤 장소`}</h1>
         <button className="home-button" onClick={onNavigate}>메인으로</button>
       </header>
+      
+      {/* ▼▼▼ [수정] 태그 필터 영역을 헤더 아래로 이동 ▼▼▼ */}
+      <div className="tag-filter-bar">
+        <button 
+          onClick={() => setActiveFilter('전체')} 
+          className={activeFilter === '전체' ? 'active' : ''}>
+          🗺️ 전체보기
+        </button>
+        {allTags.map(tag => (
+          <button 
+            key={tag} 
+            onClick={() => setActiveFilter(tag)}
+            className={activeFilter === tag ? 'active' : ''}>
+            # {tag}
+          </button>
+        ))}
+      </div>
+
       <main className="main-content">
         <aside className="sidebar">
-          <h2>카테고리</h2>
-          <div className="filter-buttons">
-            <button onClick={() => setFilter('all')} className={filter === 'all' ? 'active' : ''}>🗺️ 전체보기</button>
-            <button onClick={() => setFilter('solo')} className={filter === 'solo' ? 'active' : ''}>👤 혼자 갈만한 곳</button>
-            <button onClick={() => setFilter('couple')} className={filter === 'couple' ? 'active' : ''}>👫 둘이 갈만한 곳</button>
-            <button onClick={() => setFilter('family')} className={filter === 'family' ? 'active' : ''}>👨‍👩‍👧‍👦 가족과 갈만한 곳</button>
-          </div>
+          {/* ▼▼▼ [수정] 사이드바에서는 태그 필터를 제거하고 장소 목록만 표시 ▼▼▼ */}
+          <h2>장소 목록</h2>
+          {renderPlaceList()}
         </aside>
         <section className="map-container">
-          <MapComponent places={filteredPlaces} />
+          <MapComponent 
+            places={places} 
+            selectedPlace={selectedPlace}
+            setSelectedPlace={setSelectedPlace}
+            onTagClick={setActiveFilter} 
+          />
         </section>
       </main>
     </div>

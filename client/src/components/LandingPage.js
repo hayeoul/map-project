@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 
-// --- 동적인 캔버스 배경 컴포넌트 ---
+// --- AnimatedBackground 컴포넌트는 수정할 필요가 없으므로 생략합니다 ---
 const AnimatedBackground = ({ theme }) => {
   const canvasRef = useRef(null);
 
@@ -24,7 +24,7 @@ const AnimatedBackground = ({ theme }) => {
       }
     };
     
-    class Particle { /* ... Particle 로직은 이전과 동일 ... */ 
+    class Particle {
       constructor(x, y) {
         this.x = x; this.y = y;
         this.vx = Math.random() * 0.4 - 0.2;
@@ -43,7 +43,7 @@ const AnimatedBackground = ({ theme }) => {
       }
     }
 
-    const connect = () => { /* ... connect 로직은 이전과 동일 ... */
+    const connect = () => {
       for (let i = 0; i < particles.length; i++) {
         for (let j = i; j < particles.length; j++) {
           const distance = Math.hypot(particles[i].x - particles[j].x, particles[i].y - particles[j].y);
@@ -80,8 +80,9 @@ const AnimatedBackground = ({ theme }) => {
   return <canvas ref={canvasRef} className="landing-canvas" />;
 };
 
+
 // --- 메인 페이지 컴포넌트 ---
-const LandingPage = ({ onNavigate }) => {
+const LandingPage = ({ onStartTest }) => { 
   const [activeTheme, setActiveTheme] = useState('default');
   
   return (
@@ -91,11 +92,12 @@ const LandingPage = ({ onNavigate }) => {
       <p>기록하는 모든 발자국이 작품이 됩니다.</p>
       <div className="theme-filters">
         <button onMouseOver={() => setActiveTheme('calm')} onMouseOut={() => setActiveTheme('default')}>#고요한</button>
+        {/* ▼▼▼ 오타 수정: setActive-lheme -> setActiveTheme ▼▼▼ */}
         <button onMouseOver={() => setActiveTheme('vibrant')} onMouseOut={() => setActiveTheme('default')}>#활기찬</button>
         <button onMouseOver={() => setActiveTheme('romantic')} onMouseOut={() => setActiveTheme('default')}>#낭만적인</button>
       </div>
-      <button className="cta-button" onClick={onNavigate}>
-        지도 보러가기 →
+      <button className="cta-button" onClick={onStartTest}>
+        성향 테스트 시작 →
       </button>
     </div>
   );
