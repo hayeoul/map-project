@@ -2,13 +2,13 @@
 import React, { useEffect } from 'react';
 import { Map, MapMarker, useMap, ZoomControl } from 'react-kakao-maps-sdk';
 
-const MapComponent = ({ places, selectedPlace, setSelectedPlace, onTagClick, onCompareClick }) => {
+// ★ onLikeClick prop을 새로 받습니다
+const MapComponent = ({ places, selectedPlace, setSelectedPlace, onTagClick, onCompareClick, onLikeClick }) => {
 
   const PanToSelectedPlace = () => {
     const map = useMap();
     useEffect(() => {
-      // (안전장치 1) map 인스턴스가 로드되었는지 확인
-      if (selectedPlace && map) { 
+      if (selectedPlace && map) {
         map.panTo(new window.kakao.maps.LatLng(selectedPlace.lat, selectedPlace.lng));
       }
     }, [selectedPlace, map]);
@@ -17,11 +17,11 @@ const MapComponent = ({ places, selectedPlace, setSelectedPlace, onTagClick, onC
 
   return (
     <Map
-      center={{ lat: 37.2667, lng: 127.0167 }} // 수원시청 좌표
+      center={{ lat: 37.2667, lng: 127.0167 }}
       style={{ width: '100%', height: '100%' }}
-      level={7} // 지도를 좀 더 확대
+      level={7}
     >
-      {/* ▼▼▼ [수정] places가 '배열'일 때만 map을 실행하도록 수정 ▼▼▼ */}
+      {/* ★ Array.isArray 안전장치 포함 */}
       {Array.isArray(places) && places.map((place) => (
         <MapMarker
           key={place.id}
@@ -30,25 +30,28 @@ const MapComponent = ({ places, selectedPlace, setSelectedPlace, onTagClick, onC
           onClick={() => setSelectedPlace(place)}
           image={
             selectedPlace && selectedPlace.id === place.id
-              ? {
-                  src: 'https://t1.daumcdn.net/localimg/localimages/07/mapapidoc/markerStar.png',
-                  size: { width: 24, height: 35 },
-                }
+              ? { src: 'https://t1.daumcdn.net/localimg/localimages/07/mapapidoc/markerStar.png', size: { width: 24, height: 35 } }
               : undefined
           }
         />
       ))}
-      {/* ▲▲▲ [수정] 안전장치 추가 ▲▲▲ */}
-
 
       {selectedPlace && (
         <div className="info-window">
           <button className="close-btn" onClick={() => setSelectedPlace(null)}>X</button>
-          <h3>{selectedPlace.name}</h3>
+          
+          {/* --- ▼▼▼ [신규] 찜하기 버튼/카운트 추가 ▼▼▼ --- */}
+          <div className="info-window-header">
+            <h3>{selectedPlace.name}</h3>
+            {/* onLikeClick 함수 호출, selectedPlace 객체 전체를 넘겨줌 */}
+            <button className="like-button" onClick={() => onLikeClick(selectedPlace)}>
+              ❤️ {selectedPlace.like_count || 0}
+            </button>
+          </div>
+          {/* --- ▲▲▲ [신규] 찜하기 버튼/카운트 추가 ▲▲▲ --- */}
+
           <p>{selectedPlace.description}</p>
           <div className="info-window-tags">
-            
-            {/* ▼▼▼ [수정] selectedPlace.tags가 '배열'일 때만 map 실행 ▼▼▼ */}
             {Array.isArray(selectedPlace.tags) && selectedPlace.tags.map((tag) => (
               <button 
                 key={tag} 
@@ -57,8 +60,6 @@ const MapComponent = ({ places, selectedPlace, setSelectedPlace, onTagClick, onC
                 {tag}
               </button>
             ))}
-            {/* ▲▲▲ [수정] 안전장치 추가 ▲▲▲ */}
-
           </div>
           <button 
             className="compare-add-btn" 

@@ -1,0 +1,209 @@
+/* src/style/CreateStoryPage.css */
+
+.create-story-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: var(--primary-bg);
+  color: var(--text-color);
+}
+
+/* --- 헤더 (동일) --- */
+.create-story-container header { /* ... */ }
+.create-story-container header h1 { /* ... */ }
+.create-story-container .back-button { /* ... */ }
+.create-story-container .back-button:hover { /* ... */ }
+
+/* 메인 콘텐츠 영역 (동일) */
+.create-story-content {
+  display: flex;
+  flex: 1; 
+  overflow: hidden; 
+}
+
+/* --- 왼쪽: 장소 선택 영역 (수정) --- */
+.place-selection-area {
+  flex: 1.2; /* 지도 영역을 조금 더 넓게 */
+  padding: 1.5rem;
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* 내부 스크롤 관리 */
+}
+
+.place-selection-area h2,
+.place-selection-area h3 {
+  color: var(--highlight-color);
+  margin-top: 0;
+  margin-bottom: 1rem;
+  flex-shrink: 0; /* 제목 높이 고정 */
+}
+.place-selection-area h3 {
+  font-size: 1.2rem;
+  margin-top: 1.5rem; /* 위 요소와 간격 */
+}
+
+/* ▼▼▼ 지도 감싸는 div 추가 ▼▼▼ */
+.map-wrapper {
+  height: 300px; /* 지도의 고정 높이 */
+  min-height: 300px; /* 최소 높이 보장 */
+  width: 100%;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden; /* 지도가 삐져나가지 않도록 */
+  position: relative; /* 로딩 메시지 위치 */
+  background-color: var(--secondary-bg); /* 로딩 중 배경색 */
+  flex-shrink: 0;
+}
+.map-wrapper .placeholder-text { /* 지도 로딩 중 메시지 */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+/* ▲▲▲ 지도 wrapper ▲▲▲ */
+
+
+/* ▼▼▼ 장소 목록 감싸는 div ▼▼▼ */
+.place-list-wrapper {
+  flex: 1; /* 남은 공간 차지 (스크롤 영역) */
+  overflow-y: auto; /* 목록 스크롤 */
+  margin-bottom: 1.5rem; /* 선택된 목록과 간격 */
+  border-top: 1px solid var(--border-color);
+  padding-top: 1rem;
+}
+
+/* 장소 목록 스타일 (MapPage.css와 유사하게) */
+.place-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.place-list-item {
+  background-color: var(--secondary-bg); /* 배경색 변경 */
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  padding: 0.8rem 1rem; /* 패딩 조정 */
+  margin-bottom: 0.5rem; /* 간격 조정 */
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.place-list-item:hover {
+  background-color: var(--border-color);
+}
+.place-list-item h4 {
+  margin: 0 0 0.3rem;
+  color: var(--highlight-color);
+  font-size: 1rem;
+}
+.place-list-item p {
+  color: var(--text-color-light);
+  font-size: 0.85rem;
+  margin: 0;
+}
+/* ▲▲▲ 장소 목록 ▲▲▲ */
+
+
+/* ▼▼▼ 선택된 장소 목록 ▼▼▼ */
+.selected-places-list {
+  list-style: none; /* 숫자 제거 (span으로 표시) */
+  padding: 0;
+  margin: 0;
+  max-height: 150px; /* 최대 높이 지정 (스크롤) */
+  overflow-y: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  background-color: var(--secondary-bg);
+  flex-shrink: 0; /* 높이 고정 */
+}
+
+.selected-places-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+.selected-places-list li:last-child {
+  border-bottom: none;
+}
+
+.selected-places-list .place-name {
+  flex-grow: 1;
+  margin-right: 1rem;
+  font-size: 0.95rem;
+}
+
+.selected-places-list .place-actions button {
+  background: none;
+  border: 1px solid var(--text-color-light);
+  color: var(--text-color-light);
+  border-radius: 3px;
+  cursor: pointer;
+  margin-left: 0.3rem;
+  padding: 0.1rem 0.4rem;
+  font-size: 0.9rem;
+  min-width: 25px; /* 버튼 최소 너비 */
+}
+.selected-places-list .place-actions button:hover {
+  background-color: var(--border-color);
+  color: var(--text-color);
+}
+.selected-places-list .place-actions button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+.selected-places-list .place-actions button.remove-btn {
+  border-color: #ff6b6b;
+  color: #ff6b6b;
+}
+.selected-places-list .place-actions button.remove-btn:hover {
+  background-color: #ff6b6b;
+  color: white;
+}
+/* ▲▲▲ 선택된 장소 목록 ▲▲▲ */
+
+
+/* --- 오른쪽: 이야기 정보 입력 폼 (거의 동일) --- */
+.story-form-area {
+  flex: 0.8; /* 폼 영역 너비 조정 */
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto; 
+}
+
+.story-form-area h2 { /* ... */ }
+.story-form-area form { /* ... */ }
+.form-group { /* ... */ }
+.form-group label { /* ... */ }
+.form-group input[type="text"],
+.form-group input[type="password"],
+.form-group textarea { /* ... */ }
+.form-group textarea { /* ... */ }
+.form-group input:focus,
+.form-group textarea:focus { /* ... */ }
+.error-message { /* ... */ }
+.submit-button { /* ... */ }
+.submit-button:hover { /* ... */ }
+.submit-button:disabled { /* ... */ }
+/* --- (폼 스타일은 이전과 동일하게 유지 --- */
+
+/* 헤더 스타일 복사 (중복 정의 제거 가능) */
+.create-story-container header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; background-color: var(--secondary-bg); border-bottom: 1px solid var(--border-color); flex-shrink: 0; }
+.create-story-container header h1 { font-size: 1.8rem; color: var(--highlight-color); margin: 0; }
+.create-story-container .back-button { background-color: var(--accent-color); color: white; border: none; padding: 0.7rem 1.2rem; border-radius: 5px; cursor: pointer; font-size: 1rem; transition: background-color 0.3s ease; }
+.create-story-container .back-button:hover { background-color: #555; }
+/* 폼 스타일 복사 (중복 정의 제거 가능) */
+.story-form-area h2 { color: var(--highlight-color); margin-top: 0; margin-bottom: 1.5rem; }
+.story-form-area form { display: flex; flex-direction: column; gap: 1.2rem; }
+.form-group { display: flex; flex-direction: column; }
+.form-group label { margin-bottom: 0.5rem; font-weight: bold; color: var(--text-color-light); }
+.form-group input[type="text"], .form-group input[type="password"], .form-group textarea { background-color: var(--primary-bg); border: 1px solid var(--border-color); color: var(--text-color); padding: 0.8rem; border-radius: 5px; font-size: 1rem; font-family: inherit; }
+.form-group textarea { resize: vertical; }
+.form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--highlight-color); box-shadow: 0 0 0 2px rgba(233, 69, 96, 0.3); } /* highlight-color-rgb 변수 사용 필요 */
+.error-message { color: #ff6b6b; font-size: 0.9rem; margin-top: 0.5rem; text-align: center; }
+.submit-button { background-color: var(--highlight-color); color: white; border: none; padding: 1rem; font-size: 1.1rem; font-weight: bold; border-radius: 5px; cursor: pointer; margin-top: 1rem; transition: background-color 0.3s ease; }
+.submit-button:hover { opacity: 0.9; }
+.submit-button:disabled { background-color: #555; cursor: not-allowed; }
