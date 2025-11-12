@@ -1,310 +1,416 @@
 /* src/style/MapPage.css */
 
-/* Overall page layout */
+/* 전체 페이지 레이아웃 */
 .map-page-container {
   display: flex;
   flex-direction: column;
   height: 100vh;
   background-color: var(--primary-bg);
-  color: var(--text-color);
+  /* 기본 글자색을 완전 검정으로 변경 */
+  color: #000000; 
 }
 
-/* Header */
+/* 헤더 */
 .map-page-container header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem 2rem;
-  background-color: var(--secondary-bg);
-  border-bottom: 1px solid var(--border-color);
+  padding: 1rem 2.5rem;
+  background-color: var(--primary-bg);
 }
 
 .map-page-container header h1 {
-  font-size: 1.8rem;
-  color: var(--highlight-color);
+  font-size: 1.6rem;
+  /* 제목도 진한 검정 */
+  color: #000000; 
   margin: 0;
+  font-weight: 800;
+  letter-spacing: -0.5px;
 }
 
-/* Header button container */
+/* 헤더 버튼 그룹 */
 .map-page-container header div {
   display: flex;
-  gap: 0.8rem; /* Space between buttons */
+  gap: 0.8rem;
 }
 
 .map-page-container .home-button {
-  background-color: var(--accent-color);
-  color: white;
-  border: none;
-  padding: 0.7rem 1.2rem;
-  border-radius: 5px;
+  background-color: var(--secondary-bg);
+  /* 버튼 글자색 진하게 */
+  color: #333333; 
+  border: 1px solid #ccc; /* 테두리도 조금 더 진하게 */
+  padding: 0.6rem 1.2rem;
+  border-radius: 12px;
   cursor: pointer;
-  font-size: 1rem;
-  transition: background-color 0.3s ease;
+  font-size: 0.95rem;
+  font-weight: 700; /* 굵게 */
+  transition: all 0.2s ease;
 }
 
 .map-page-container .home-button:hover {
-  background-color: #555;
+  background-color: #eee;
 }
 
-/* Create Story button style */
+/* 이야기 만들기 버튼 */
 .create-story-button {
-  background-color: var(--highlight-color); /* Use highlight color */
-  color: white;
+  background-color: var(--highlight-color);
+  color: white; /* 배경이 진하므로 흰색 유지 */
   border: none;
-  padding: 0.7rem 1.2rem;
-  border-radius: 5px;
+  padding: 0.6rem 1.2rem;
+  border-radius: 12px;
   cursor: pointer;
-  font-size: 1rem;
-  font-weight: bold;
-  transition: background-color 0.3s ease;
+  font-size: 0.95rem;
+  font-weight: 700;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 10px rgba(142, 202, 230, 0.3);
 }
 
 .create-story-button:hover {
-  opacity: 0.8;
+  background-color: #219EBC;
+  transform: translateY(-2px);
 }
 
-/* Tag filter bar */
+/* 태그 필터 바 */
 .tag-filter-bar {
   display: flex;
-  gap: 0.5rem;
-  padding: 1rem 2rem;
-  background-color: var(--secondary-bg);
-  border-bottom: 1px solid var(--border-color);
-  overflow-x: auto; /* Allow scrolling if tags overflow */
+  gap: 0.8rem;
+  padding: 0 2.5rem 1rem 2.5rem;
+  background-color: var(--primary-bg);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tag-filter-bar::-webkit-scrollbar {
+  display: none;
 }
 
 .tag-filter-bar button {
-  background-color: var(--primary-bg);
-  color: var(--text-color);
-  border: 1px solid var(--border-color);
-  padding: 0.5rem 1rem;
-  border-radius: 20px;
+  background-color: var(--secondary-bg);
+  /* 태그 버튼 글자색 진한 회색 */
+  color: #444444; 
+  border: 1px solid transparent;
+  padding: 0.6rem 1.2rem;
+  border-radius: 25px;
   cursor: pointer;
   font-size: 0.9rem;
-  white-space: nowrap; /* Prevent tag text wrapping */
+  white-space: nowrap;
   transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  font-weight: 600; /* 글자 굵게 */
 }
 
 .tag-filter-bar button:hover {
-  background-color: var(--border-color);
+  color: var(--highlight-color);
+  transform: translateY(-2px);
 }
 
 .tag-filter-bar button.active {
   background-color: var(--highlight-color);
   color: white;
-  border-color: var(--highlight-color);
-  font-weight: bold;
+  box-shadow: 0 4px 12px rgba(142, 202, 230, 0.4);
+  font-weight: 700;
 }
 
-/* Main content (sidebar + map) */
+/* 메인 콘텐츠 (사이드바 + 지도) */
 .main-content {
   display: flex;
-  flex: 1; /* Take remaining height */
-  overflow: hidden; /* Prevent overall scrolling */
-  min-height: 0; /* Fix flexbox height calculation bug */
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+  padding: 0 2.5rem 2rem 2.5rem;
+  gap: 2rem;
 }
 
-/* Sidebar */
+/* 사이드바 */
 .sidebar {
-  width: 350px; /* Fixed width */
-  background-color: var(--secondary-bg);
-  border-right: 1px solid var(--border-color);
-  padding: 1.5rem;
+  width: 400px;
+  background-color: transparent;
+  border-right: none;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  overflow-y: auto; /* Allow sidebar content scrolling */
-  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+  overflow-y: auto;
+  box-shadow: none;
+}
+
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+.sidebar::-webkit-scrollbar-thumb {
+  background-color: #ddd;
+  border-radius: 3px;
 }
 
 .sidebar h2 {
-  font-size: 1.5rem;
-  color: var(--highlight-color);
+  font-size: 1.4rem;
+  /* 사이드바 제목 검정 */
+  color: #000000; 
   margin-top: 0;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.2rem;
+  font-weight: 800;
 }
 
 .status-text {
   text-align: center;
-  color: var(--text-color-light);
-  margin-top: 2rem;
+  color: #666; /* 상태 텍스트도 조금 더 진하게 */
+  margin-top: 3rem;
+  font-size: 1.1rem;
+  font-weight: 500;
 }
 
+/* 장소 리스트 */
 .place-list {
   list-style: none;
   padding: 0;
   margin: 0;
-  flex: 1; /* Allow list to fill remaining sidebar space */
+  padding-right: 10px;
 }
 
 .place-list-item {
-  background-color: var(--primary-bg);
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
-  padding: 1rem;
-  margin-bottom: 0.8rem;
+  background-color: var(--secondary-bg);
+  border: 1px solid transparent;
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
   cursor: pointer;
   transition: all 0.3s ease;
+  box-shadow: var(--box-shadow);
 }
 
 .place-list-item:hover {
-  background-color: var(--border-color);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(149, 157, 165, 0.2);
 }
 
 .place-list-item.selected {
-  border-color: var(--highlight-color);
-  box-shadow: 0 0 0 2px var(--highlight-color);
+  border: 2px solid var(--highlight-color);
+  background-color: #F0F9FF;
 }
 
 .place-list-item h4 {
   margin-top: 0;
   margin-bottom: 0.5rem;
-  color: var(--highlight-color);
-  font-size: 1.1rem;
+  /* 장소 이름: 완전 검정 */
+  color: #000000; 
+  font-size: 1.2rem;
+  font-weight: 800;
 }
 
 .place-list-item p {
-  color: var(--text-color-light);
-  font-size: 0.9rem;
-  line-height: 1.4;
+  /* 장소 설명: 진한 회색 */
+  color: #333333; 
+  font-size: 0.95rem;
+  line-height: 1.5;
   margin-bottom: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-weight: 500; /* 가독성을 위해 약간 굵게 */
 }
 
-/* Map container */
+.place-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.like-count {
+  font-size: 0.9rem;
+  color: #E91E63; /* 핑크색 더 진하게 */
+  font-weight: 700;
+  background-color: #FFF0F0;
+  padding: 0.2rem 0.6rem;
+  border-radius: 12px;
+}
+
+/* 지도 컨테이너 */
 .map-container {
-  flex: 1; /* Take remaining width */
-  position: relative; /* For positioning info window */
-  height: 100%; /* Fill parent height */
+  flex: 1;
+  position: relative;
+  height: 100%;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--box-shadow);
+  border: 4px solid var(--secondary-bg);
 }
 
-/* Custom InfoWindow style */
+/* 커스텀 InfoWindow */
 .info-window {
   position: absolute;
-  bottom: 60px; /* Adjust as needed */
+  bottom: 50px;
   left: 50%;
   transform: translateX(-50%);
   background-color: var(--secondary-bg);
-  padding: 1.2rem;
-  border-radius: 10px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-  width: 280px;
-  z-index: 500; /* Above map markers */
-  border: 1px solid var(--highlight-color);
+  padding: 1.5rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  width: 300px;
+  z-index: 500;
+  border: none;
+  text-align: left;
 }
 
 .info-window .close-btn {
   position: absolute;
-  top: 10px;
-  right: 10px;
+  top: 12px;
+  right: 15px;
   background: none;
   border: none;
-  color: var(--text-color-light);
-  font-size: 1.2rem;
+  color: #999; /* 닫기 버튼 조금 더 잘 보이게 */
+  font-size: 1.4rem;
   cursor: pointer;
+  transition: color 0.2s;
+}
+.info-window .close-btn:hover {
+  color: #333;
 }
 
-.info-window h3 {
-  margin-top: 0;
-  margin-bottom: 0.5rem;
-  color: var(--highlight-color);
+.info-window-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.8rem;
+}
+
+.info-window-header h3 {
+  margin: 0;
   font-size: 1.3rem;
+  /* 정보창 제목: 완전 검정 */
+  color: #000000; 
+  font-weight: 800;
+  width: 75%;
+}
+
+.like-button {
+  background-color: #FFF0F0;
+  border: none;
+  color: #E91E63; /* 버튼 텍스트 진하게 */
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+.like-button:hover {
+  background-color: #ffcdd2;
+  color: #C2185B;
 }
 
 .info-window p {
-  color: var(--text-color-light);
-  font-size: 0.9rem;
-  line-height: 1.4;
-  margin-bottom: 1rem;
+  /* 정보창 설명: 진한 회색 */
+  color: #333333; 
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 1.2rem;
+  font-weight: 500;
 }
 
 .info-window-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-bottom: 1rem;
+  margin-bottom: 1.2rem;
 }
 
 .info-window-tags .tag-item {
-  background-color: var(--primary-bg);
-  border: 1px solid var(--border-color);
-  color: var(--text-color);
-  padding: 0.3rem 0.7rem;
-  border-radius: 15px;
+  background-color: #F5F7FA;
+  border: none;
+  color: #444; /* 태그 텍스트 진하게 */
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
   font-size: 0.8rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: all 0.2s ease;
 }
 
 .info-window-tags .tag-item:hover {
-  background-color: var(--highlight-color);
-  color: white;
-  border-color: var(--highlight-color);
+  background-color: #E2E8F0;
+  color: #000;
 }
 
-/* Add to Comparison button */
+/* 비교함 담기 버튼 */
 .compare-add-btn {
-  background-color: var(--highlight-color);
+  background-color: #333; /* 버튼 배경 진하게 */
   color: white;
   border: none;
-  padding: 0.6rem 1rem;
-  font-size: 0.9rem;
-  border-radius: 5px;
+  padding: 0.8rem;
+  font-size: 0.95rem;
+  border-radius: 12px;
   cursor: pointer;
   transition: all 0.3s ease;
   width: 100%;
-  margin-top: 1rem;
+  font-weight: 700;
 }
 
 .compare-add-btn:hover {
-  opacity: 0.8;
+  background-color: #000;
 }
 
-/* Hide old comparison tray */
-.comparison-tray {
-  display: none;
-}
-
-/* Toast message style */
+/* 팝업 토스트 스타일 */
 .compare-toast {
   position: fixed;
-  bottom: 20px;
+  bottom: 30px;
   left: 50%;
   transform: translateX(-50%);
-  background-color: var(--highlight-color);
+  background-color: rgba(30, 30, 30, 0.95); /* 배경 더 진하게 */
+  backdrop-filter: blur(5px);
   color: white;
-  padding: 12px 20px;
-  border-radius: 8px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-  z-index: 1100; /* Above modal */
+  padding: 1rem 1.5rem;
+  border-radius: 50px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  z-index: 1100;
   opacity: 0;
-  transition: opacity 0.3s ease-in-out;
-  font-size: 0.95rem;
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  font-size: 1rem;
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 20px;
+  transform: translateX(-50%) translateY(20px);
 }
 
 .compare-toast.show {
   opacity: 1;
+  transform: translateX(-50%) translateY(0);
 }
 
 .compare-toast button {
-  background-color: white;
-  color: var(--highlight-color);
+  background-color: var(--highlight-color);
+  color: white;
   border: none;
-  padding: 8px 15px;
-  border-radius: 5px;
+  padding: 0.5rem 1.2rem;
+  border-radius: 20px;
   cursor: pointer;
   font-weight: bold;
+  font-size: 0.9rem;
   transition: background-color 0.2s ease;
 }
 
 .compare-toast button:hover {
-  background-color: #eee;
+  background-color: #219EBC;
 }
 
-/* Comparison Modal styles */
+/* 이야기 목록 버튼 스타일 */
+.story-list-button {
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 700;
+  transition: background-color 0.3s ease;
+}
+
+.story-list-button:hover {
+  background-color: #FF9E99;
+}
+
+/* --- ComparisonModal 스타일 (MapPage.css에 포함) --- */
 .comparison-modal-overlay {
   position: fixed;
   top: 0;
@@ -331,8 +437,8 @@
   max-width: 800px;
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
   position: relative;
-  max-height: 90vh; /* Max modal height */
-  overflow-y: auto; /* Allow modal content scrolling */
+  max-height: 90vh;
+  overflow-y: auto;
 }
 
 .comparison-modal-content h2 {
@@ -348,16 +454,15 @@
   right: 20px;
   background: none;
   border: none;
-  color: var(--text-color-light);
+  color: #999;
   font-size: 1.5rem;
   cursor: pointer;
   transition: color 0.3s ease;
 }
 .comparison-modal-close:hover {
-  color: white;
+  color: #333;
 }
 
-/* Comparison table style */
 .comparison-table {
   width: 100%;
   border-collapse: collapse;
@@ -366,50 +471,51 @@
 
 .comparison-table th,
 .comparison-table td {
-  border: 1px solid var(--border-color);
+  border: 1px solid #ddd; /* 테두리 진하게 */
   padding: 0.8rem;
   text-align: center;
   font-size: 0.9rem;
+  color: #333; /* 테이블 글자 진하게 */
 }
 
 .comparison-table th {
   background-color: var(--accent-color);
   font-size: 1rem;
   color: white;
+  font-weight: 700;
 }
 
 .comparison-table td:first-child {
   text-align: left;
-  font-weight: bold;
-  background-color: var(--secondary-bg);
-  color: var(--highlight-color);
+  font-weight: 800; /* 항목 이름 더 굵게 */
+  background-color: #f9f9f9;
+  color: #333;
   width: 120px;
 }
 
 .comparison-table .text-green {
-  color: #4CAF50;
-  font-weight: bold;
+  color: #2E7D32; /* 더 진한 초록 */
+  font-weight: 800;
   font-size: 1.1rem;
 }
 
 .comparison-table .text-red {
-  color: #F44336;
-  font-weight: bold;
+  color: #C62828; /* 더 진한 빨강 */
+  font-weight: 800;
   font-size: 1.1rem;
 }
 
-/* Recommendation box inside modal */
 .recommendation-box {
-  border-top: 1px solid var(--border-color);
+  border-top: 1px solid #ddd;
   margin-top: 2rem;
   padding-top: 1.5rem;
   text-align: center;
 }
 
 .recommendation-box h3 {
-  color: var(--text-color-light);
+  color: #666;
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 700;
   margin-top: 0;
   margin-bottom: 0.5rem;
   text-transform: uppercase;
@@ -417,13 +523,14 @@
 
 .recommendation-box p {
   font-size: 1.2rem;
-  color: var(--text-color);
+  color: #000; /* 추천 문구 검정 */
   margin-bottom: 1.5rem;
 }
 
 .recommendation-box p strong {
   color: var(--highlight-color);
   font-size: 1.3rem;
+  font-weight: 800;
 }
 
 .recommendation-box button {
@@ -434,75 +541,11 @@
   font-size: 1rem;
   border-radius: 5px;
   cursor: pointer;
-  font-weight: bold;
+  font-weight: 800;
   transition: all 0.3s ease;
 }
 
 .recommendation-box button:hover {
   opacity: 0.8;
   transform: scale(1.03);
-}
-
-.story-list-button {
-  background-color: var(--accent-color); /* home-button과 동일한 색상 */
-  color: white;
-  border: none;
-  padding: 0.7rem 1.2rem;
-  border-radius: 5px;
-  cursor: pointer;
-  font-size: 1rem;
-  /* font-weight: bold; */ /* 강조 안 함 (옵션) */
-  transition: background-color 0.3s ease;
-}
-
-.story-list-button:hover {
-  background-color: #555; /* home-button과 동일한 호버 효과 */
-}
-
-/* 9-1. 정보창(.info-window) 내부 */
-.info-window-header {
-  display: flex;
-  justify-content: space-between; /* 제목과 버튼 양 끝 정렬 */
-  align-items: center;
-  margin-bottom: 0.5rem;
-}
-.info-window-header h3 {
-  margin: 0; /* h3의 기본 마진 제거 */
-  flex-grow: 1; /* 제목이 남은 공간 차지 */
-  margin-right: 1rem; /* 버튼과의 간격 */
-}
-.like-button {
-  background-color: var(--secondary-bg);
-  border: 1px solid var(--highlight-color);
-  color: var(--highlight-color);
-  padding: 0.4rem 0.8rem;
-  border-radius: 20px;
-  cursor: pointer;
-  font-size: 0.9rem;
-  font-weight: bold;
-  transition: all 0.2s ease;
-  white-space: nowrap; /* '❤️ 10' 줄바꿈 방지 */
-}
-.like-button:hover {
-  background-color: var(--highlight-color);
-  color: white;
-}
-
-/* 9-2. 사이드바 목록(.place-list-item) 내부 */
-.place-item-header {
-  display: flex;
-  justify-content: space-between; /* 제목과 카운트 양 끝 정렬 */
-  align-items: center;
-  margin-bottom: 0.3rem;
-}
-.place-item-header h4 {
-  margin: 0; /* h4 기본 마진 제거 */
-}
-.like-count {
-  font-size: 0.9rem;
-  color: var(--highlight-color);
-  font-weight: bold;
-  white-space: nowrap; /* 줄바꿈 방지 */
-  flex-shrink: 0; /* 카운트가 줄어들지 않도록 */
-  margin-left: 1rem; /* 제목과의 간격 */
 }
